@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1c1c2e;color:#e8e4f0;font-family:'DM Sans',sans-serif}
+.topbar{background:#16162a;border-bottom:0.5px solid rgba(255,255,255,0.06);padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'EB Garamond',serif;font-size:22px;font-style:italic;color:#c9b8e8;letter-spacing:2px}
+.brand-sub{font-size:9px;letter-spacing:3px;color:rgba(201,184,232,0.35);margin-top:2px}
+.topbar-right{display:flex;gap:8px;align-items:center}
+.tbtn{font-size:9px;letter-spacing:1.5px;padding:5px 12px;border-radius:6px;border:0.5px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);cursor:pointer}
+.tbtn.active{background:rgba(201,184,232,0.12);border-color:rgba(201,184,232,0.3);color:#c9b8e8}
+.content{padding:22px 28px;display:flex;flex-direction:column;gap:18px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#22223a;border:0.5px solid rgba(255,255,255,0.06);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.kpi-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpi-label{font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:6px}
+.kpi-val{font-family:'EB Garamond',serif;font-size:28px;color:#fff;line-height:1}
+.kpi-sub{font-size:10px;color:rgba(255,255,255,0.3);margin-top:4px}
+.g{color:#7abf8a}.r{color:#bf7a7a}.a{color:#c9b8e8}
+.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.three-col{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.card{background:#22223a;border:0.5px solid rgba(255,255,255,0.06);border-radius:12px;padding:18px}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.3);text-transform:uppercase}
+.card-action{font-size:9px;color:#c9b8e8;cursor:pointer;letter-spacing:1px}
+.chart-wrap{position:relative;width:100%;height:165px}
+.chart-sm{position:relative;width:100%;height:120px}
+.pipe-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:0.5px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.pipe-stage{padding:14px 10px;text-align:center;border-right:0.5px solid rgba(255,255,255,0.05)}
+.pipe-stage:last-child{border-right:none}
+.pipe-label{font-size:8px;letter-spacing:1.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:6px}
+.pipe-count{font-family:'EB Garamond',serif;font-size:24px;color:#fff}
+.pipe-val{font-size:9px;color:rgba(255,255,255,0.3);margin-top:2px}
+.pipe-bar{height:2px;margin-top:8px;border-radius:1px}
+.bk-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid rgba(255,255,255,0.04)}
+.bk-row:last-child{border-bottom:none}
+.bk-date{font-size:10px;color:rgba(255,255,255,0.25);width:54px;flex-shrink:0}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#fff;flex-shrink:0}
+.bk-name{font-size:12px;color:#e8e4f0;flex:1}
+.bk-type{font-size:10px;color:rgba(255,255,255,0.3);margin-top:1px}
+.pkg{font-size:9px;padding:2px 8px;border-radius:10px;flex-shrink:0}
+.pkg-w{background:rgba(201,184,232,0.1);color:#c9b8e8;border:0.5px solid rgba(201,184,232,0.2)}
+.pkg-p{background:rgba(122,191,138,0.1);color:#7abf8a;border:0.5px solid rgba(122,191,138,0.2)}
+.pkg-c{background:rgba(122,159,191,0.1);color:#7a9fbf;border:0.5px solid rgba(122,159,191,0.2)}
+.pkg-e{background:rgba(191,159,122,0.1);color:#bfa07a;border:0.5px solid rgba(191,159,122,0.2)}
+.bk-amt{font-size:11px;color:rgba(255,255,255,0.4);width:52px;text-align:right;flex-shrink:0}
+.loc-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.loc-n{font-family:'EB Garamond',serif;font-size:16px;color:rgba(255,255,255,0.15);width:16px}
+.loc-name{font-size:12px;color:#e8e4f0;flex:1}
+.loc-cnt{font-size:10px;color:rgba(255,255,255,0.3)}
+.loc-bar{height:3px;border-radius:2px;margin-top:3px}
+.del-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,0.04)}
+.del-row:last-child{border-bottom:none}
+.del-name{font-size:12px;color:#e8e4f0;flex:1}
+.del-date{font-size:10px;color:rgba(255,255,255,0.3);flex-shrink:0}
+.steps{display:flex;gap:3px;flex-shrink:0}
+.step{width:9px;height:9px;border-radius:50%}
+.s-done{background:#7abf8a}.s-wip{background:#c9b8e8}.s-todo{background:rgba(255,255,255,0.1)}
+.rating-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rating-label{font-size:10px;color:rgba(255,255,255,0.35);width:70px;flex-shrink:0}
+.rating-track{flex:1;height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.rating-fill{height:100%;border-radius:3px;background:#c9b8e8}
+.rating-val{font-size:10px;color:rgba(255,255,255,0.4);width:28px;text-align:right}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><div class="brand">Lior Studio</div><div class="brand-sub">PHOTOGRAPHY & CREATIVE DIRECTION · HAMILTON, ON</div></div>
+  <div class="topbar-right"><div class="tbtn">WEEK</div><div class="tbtn active">MONTH</div><div class="tbtn">YEAR</div></div>
+</div>
+<div class="content">
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-ico" style="background:rgba(201,184,232,0.1)"><i class="ti ti-currency-dollar" style="color:#c9b8e8;font-size:18px"></i></div><div><div class="kpi-label">Revenue — May</div><div class="kpi-val">$24,800</div><div class="kpi-sub"><span class="g">↑ 31%</span> vs last month</div></div></div>
+    <div class="kpi"><div class="kpi-ico" style="background:rgba(122,191,138,0.1)"><i class="ti ti-calendar-check" style="color:#7abf8a;font-size:18px"></i></div><div><div class="kpi-label">Bookings Confirmed</div><div class="kpi-val">18</div><div class="kpi-sub"><span class="a">6</span> pending response</div></div></div>
+    <div class="kpi"><div class="kpi-ico" style="background:rgba(122,159,191,0.1)"><i class="ti ti-photo" style="color:#7a9fbf;font-size:18px"></i></div><div><div class="kpi-label">Galleries Delivered</div><div class="kpi-val">12</div><div class="kpi-sub"><span class="r">4</span> in editing</div></div></div>
+    <div class="kpi"><div class="kpi-ico" style="background:rgba(191,159,122,0.1)"><i class="ti ti-star" style="color:#bfa07a;font-size:18px"></i></div><div><div class="kpi-label">Avg Client Rating</div><div class="kpi-val">4.9</div><div class="kpi-sub">from <span style="color:#fff">47</span> reviews</div></div></div>
+  </div>
+  <div class="pipe-row">
+    <div class="pipe-stage"><div class="pipe-label">Inquiry</div><div class="pipe-count">24</div><div class="pipe-val">this month</div><div class="pipe-bar" style="background:rgba(201,184,232,0.4)"></div></div>
+    <div class="pipe-stage"><div class="pipe-label">Proposal Sent</div><div class="pipe-count">18</div><div class="pipe-val">75% conv.</div><div class="pipe-bar" style="background:rgba(122,159,191,0.5)"></div></div>
+    <div class="pipe-stage"><div class="pipe-label">Deposit Paid</div><div class="pipe-count">14</div><div class="pipe-val">78% conv.</div><div class="pipe-bar" style="background:rgba(122,191,138,0.5)"></div></div>
+    <div class="pipe-stage"><div class="pipe-label">Shoot Done</div><div class="pipe-count">12</div><div class="pipe-val">editing queue</div><div class="pipe-bar" style="background:rgba(191,159,122,0.5)"></div></div>
+    <div class="pipe-stage" style="background:rgba(122,191,138,0.05)"><div class="pipe-label">Delivered</div><div class="pipe-count">8</div><div class="pipe-val">this month</div><div class="pipe-bar" style="background:#7abf8a"></div></div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">Monthly Revenue by Package</div><div class="card-action">Download CSV</div></div>
+      <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">Bookings by Package</div></div>
+      <div class="chart-sm"><canvas id="pkgChart"></canvas></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.4)"><span style="width:8px;height:8px;border-radius:2px;background:#c9b8e8;display:inline-block"></span>Wedding</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.4)"><span style="width:8px;height:8px;border-radius:2px;background:#7abf8a;display:inline-block"></span>Portrait</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.4)"><span style="width:8px;height:8px;border-radius:2px;background:#7a9fbf;display:inline-block"></span>Commercial</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.4)"><span style="width:8px;height:8px;border-radius:2px;background:#bfa07a;display:inline-block"></span>Events</span>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:0.5px solid rgba(255,255,255,0.05)">
+        <div class="card-title" style="margin-bottom:10px">Client Satisfaction</div>
+        <div class="rating-row"><div class="rating-label">Creativity</div><div class="rating-track"><div class="rating-fill" style="width:96%"></div></div><div class="rating-val">4.8</div></div>
+        <div class="rating-row"><div class="rating-label">Editing</div><div class="rating-track"><div class="rating-fill" style="width:98%"></div></div><div class="rating-val">4.9</div></div>
+        <div class="rating-row"><div class="rating-label">Delivery Speed</div><div class="rating-track"><div class="rating-fill" style="width:84%"></div></div><div class="rating-val">4.2</div></div>
+        <div class="rating-row"><div class="rating-label">Communication</div><div class="rating-track"><div class="rating-fill" style="width:100%"></div></div><div class="rating-val">5.0</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">Upcoming Shoots</div><div class="card-action">Full Calendar</div></div>
+      <div class="bk-row"><div class="bk-date">May 18</div><div class="av" style="background:#6b4a8b">SR</div><div style="flex:1"><div class="bk-name">Sofia & Rami</div><div class="bk-type">Wedding · Dundas Valley</div></div><div class="pkg pkg-w">Wedding</div><div class="bk-amt">$4,200</div></div>
+      <div class="bk-row"><div class="bk-date">May 20</div><div class="av" style="background:#3e6b5a">KL</div><div style="flex:1"><div class="bk-name">Kim Laurent</div><div class="bk-type">Brand Portrait · Studio</div></div><div class="pkg pkg-p">Portrait</div><div class="bk-amt">$680</div></div>
+      <div class="bk-row"><div class="bk-date">May 22</div><div class="av" style="background:#3e4e8b">NR</div><div style="flex:1"><div class="bk-name">Nova Restaurant</div><div class="bk-type">Commercial · Food</div></div><div class="pkg pkg-c">Commercial</div><div class="bk-amt">$1,800</div></div>
+      <div class="bk-row"><div class="bk-date">May 25</div><div class="av" style="background:#8b4a3e">AP</div><div style="flex:1"><div class="bk-name">Arya Patel</div><div class="bk-type">Engagement · Hamilton</div></div><div class="pkg pkg-e">Events</div><div class="bk-amt">$950</div></div>
+      <div class="bk-row"><div class="bk-date">May 28</div><div class="av" style="background:#5a6b3e">MK</div><div style="flex:1"><div class="bk-name">Maya & Kai</div><div class="bk-type">Wedding · Ancaster</div></div><div class="pkg pkg-w">Wedding</div><div class="bk-amt">$5,500</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">Gallery Delivery Tracker</div></div>
+      <div class="del-row"><div style="flex:1"><div class="bk-name">Ines & Marco Wedding</div><div class="bk-type" style="margin-top:2px">Due May 17</div></div><div class="steps"><div class="step s-done"></div><div class="step s-done"></div><div class="step s-done"></div><div class="step s-wip"></div><div class="step s-todo"></div></div></div>
+      <div class="del-row"><div style="flex:1"><div class="bk-name">Bloom Café — Brand</div><div class="bk-type" style="margin-top:2px">Due May 19</div></div><div class="steps"><div class="step s-done"></div><div class="step s-done"></div><div class="step s-done"></div><div class="step s-done"></div><div class="step s-wip"></div></div></div>
+      <div class="del-row"><div style="flex:1"><div class="bk-name">Chen Family Portrait</div><div class="bk-type" style="margin-top:2px">Due May 21</div></div><div class="steps"><div class="step s-done"></div><div class="step s-done"></div><div class="step s-wip"></div><div class="step s-todo"></div><div class="step s-todo"></div></div></div>
+      <div class="del-row"><div style="flex:1"><div class="bk-name">Lyra Events Gala</div><div class="bk-type" style="margin-top:2px">Due May 26</div></div><div class="steps"><div class="step s-done"></div><div class="step s-wip"></div><div class="step s-todo"></div><div class="step s-todo"></div><div class="step s-todo"></div></div></div>
+      <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid rgba(255,255,255,0.05)">
+        <div class="card-title" style="margin-bottom:10px">Revenue Goal — May</div>
+        <div class="chart-sm"><canvas id="goalChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-title">Top Shoot Locations</div></div>
+      <div class="loc-row"><div class="loc-n">1</div><div style="flex:1"><div class="bk-name">Dundas Valley</div><div class="loc-bar" style="width:90%;background:#c9b8e8;margin-top:4px"></div></div><div class="loc-cnt">18 shoots</div></div>
+      <div class="loc-row"><div class="loc-n">2</div><div style="flex:1"><div class="bk-name">Lior Studio</div><div class="loc-bar" style="width:72%;background:#7abf8a;margin-top:4px"></div></div><div class="loc-cnt">14 shoots</div></div>
+      <div class="loc-row"><div class="loc-n">3</div><div style="flex:1"><div class="bk-name">Waterfront Hamilton</div><div class="loc-bar" style="width:55%;background:#7a9fbf;margin-top:4px"></div></div><div class="loc-cnt">11 shoots</div></div>
+      <div class="loc-row"><div class="loc-n">4</div><div style="flex:1"><div class="bk-name">Ancaster Heritage</div><div class="loc-bar" style="width:40%;background:#bfa07a;margin-top:4px"></div></div><div class="loc-cnt">8 shoots</div></div>
+      <div class="loc-row"><div class="loc-n">5</div><div style="flex:1"><div class="bk-name">Client Venue</div><div class="loc-bar" style="width:28%;background:rgba(255,255,255,0.2);margin-top:4px"></div></div><div class="loc-cnt">6 shoots</div></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:0.5px solid rgba(255,255,255,0.05)">
+        <div class="card-title" style="margin-bottom:10px">Booking Source</div>
+        <div class="chart-sm"><canvas id="sourceChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const tip={backgroundColor:'#16162a',borderColor:'rgba(255,255,255,0.08)',borderWidth:1,titleColor:'rgba(255,255,255,0.4)',bodyColor:'#e8e4f0'};
+const gridC='rgba(255,255,255,0.04)',tickC='rgba(255,255,255,0.3)';
+new Chart(document.getElementById('revenueChart'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{label:'Wedding',data:[4200,8400,6300,10500,12600],backgroundColor:'rgba(201,184,232,0.7)',borderRadius:3,stack:'a'},{label:'Portrait',data:[1200,980,1560,1340,2040],backgroundColor:'rgba(122,191,138,0.7)',borderRadius:3,stack:'a'},{label:'Commercial',data:[2400,1800,3600,2700,5400],backgroundColor:'rgba(122,159,191,0.7)',borderRadius:3,stack:'a'},{label:'Events',data:[800,1200,950,1100,1800],backgroundColor:'rgba(191,159,122,0.7)',borderRadius:3,stack:'a'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>' $'+c.parsed.y.toLocaleString()}}},scales:{x:{grid:{color:gridC},ticks:{color:tickC,font:{size:10}},border:{display:false},stacked:true},y:{grid:{color:gridC},ticks:{color:tickC,font:{size:10},callback:v=>'$'+(v/1000).toFixed(0)+'k'},border:{display:false},stacked:true}}}});
+new Chart(document.getElementById('pkgChart'),{type:'doughnut',data:{labels:['Wedding','Portrait','Commercial','Events'],datasets:[{data:[42,22,24,12],backgroundColor:['#c9b8e8','#7abf8a','#7a9fbf','#bfa07a'],borderWidth:2,borderColor:'#22223a',hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:tip}}});
+new Chart(document.getElementById('goalChart'),{type:'bar',data:{labels:['Goal','Actual'],datasets:[{data:[22000,24800],backgroundColor:['rgba(255,255,255,0.08)','rgba(122,191,138,0.7)'],borderRadius:6,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>' $'+c.parsed.x.toLocaleString()}}},scales:{x:{grid:{color:gridC},ticks:{color:tickC,font:{size:9},callback:v=>'$'+(v/1000).toFixed(0)+'k'},border:{display:false}},y:{grid:{display:false},ticks:{color:tickC,font:{size:10}},border:{display:false}}}}});
+new Chart(document.getElementById('sourceChart'),{type:'doughnut',data:{labels:['Instagram','Referral','Google','Website','Other'],datasets:[{data:[38,28,18,12,4],backgroundColor:['#c9b8e8','#7abf8a','#7a9fbf','#bfa07a','rgba(255,255,255,0.15)'],borderWidth:2,borderColor:'#22223a',hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:tip}}});
+</script>
+</body>
+</html>
